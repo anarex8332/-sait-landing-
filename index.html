@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Usmanova Fit — все программы</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 400;
+      color: #000;
+      background: #fff;
+      line-height: 1.2;
+    }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    @media (max-width: 640px) { .container { padding: 0 16px; } }
+
+    /* ===== UTILITY ===== */
+    .text-center { text-align: center; }
+    .text-left { text-align: left; }
+    .hidden-mobile { display: block; }
+    .hidden-desktop { display: none; }
+    @media (max-width: 1020px) {
+      .hidden-mobile { display: none !important; }
+      .hidden-desktop { display: block !important; }
+    }
+
+    /* ===== BUTTONS ===== */
+    .btn {
+      display: inline-block;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      text-align: center;
+      background-color: #FF7F95;
+      color: #fff !important;
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.4;
+      border-radius: 100px;
+      padding: 30px 40px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: 'Montserrat', sans-serif;
+    }
+    .btn:hover { opacity: 0.9; transform: translateY(-2px); }
+    .btn:active { transform: translateY(2px); }
+    @media (max-width: 720px) { .btn { width: 100%; padding: 26px 20px; font-size: 16px; } }
+
+    .btn-sm {
+      padding: 22px 20px;
+      font-size: 16px;
+      width: 100%;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      background: url('https://fs27.getcourse.ru/fileservice/file/download/a/934144/sc/214/h/c51c80e131205ca8c200de8eb8e0a1c6.png') center center / cover no-repeat;
+      position: relative;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.05);
+    }
+    .hero .container { position: relative; z-index: 2; }
+    .hero-content { max-width: 700px; }
+
+    .hero-title {
+      font-size: 48px;
+      font-weight: 600;
+      line-height: 1.2;
+      margin-bottom: 60px;
+    }
+    .hero-title span { color: #FF7F95; }
+    .hero-subtitle {
+      font-size: 18px;
+      font-weight: 500;
+      line-height: 1.2;
+      margin-bottom: 60px;
+    }
+    .hero-subtitle span { color: #FF7F95; }
+    .hero-subtitle br { display: none; }
+    @media (min-width: 641px) { .hero-subtitle br { display: inline; } }
+
+    .hero-vpn {
+      font-size: 14px;
+      color: #4D2822;
+      margin-bottom: 20px;
+    }
+    .blink { animation: blink 1s infinite; }
+    @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0; } }
+
+    .hero-timer-label {
+      font-size: 16px;
+      font-weight: 500;
+      margin-bottom: 5px;
+    }
+    .hero-timer {
+      font-size: 40px;
+      font-weight: 400;
+      color: #4D2822;
+    }
+
+    @media (max-width: 1190px) {
+      .hero-title { font-size: 32px; margin-bottom: 30px; }
+      .hero-subtitle { font-size: 16px; margin-bottom: 30px; }
+      .hero-timer { font-size: 26px; }
+    }
+    @media (max-width: 640px) {
+      .hero-title { font-size: 28px; }
+      .hero-subtitle { font-size: 15px; }
+      .hero-timer { font-size: 22px; }
+    }
+
+    /* ===== INFO BLOCK (Если раньше не получалось) ===== */
+    .info-section {
+      padding: 60px 0;
+      background: #F3F3F3;
+    }
+    .info-section h2 {
+      font-size: 28px;
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 20px;
+      line-height: 1.2;
+    }
+    .info-section h2 span { color: #FF7F95; }
+    @media (max-width: 640px) { .info-section h2 { font-size: 22px; } }
+    @media (max-width: 1020px) { .info-section-mobile h2 { font-size: 22px; } }
+
+    .info-card {
+      border-radius: 30px;
+      padding: 15px;
+      background: #fff;
+      font-size: 16px;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    .info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .info-item:last-child { margin-bottom: 0; }
+    .info-item img {
+      width: 30px;
+      height: 30px;
+      flex-shrink: 0;
+      object-fit: contain;
+    }
+    .info-item .accent { font-weight: 500; color: #000; font-size: 18px; }
+
+    /* ===== TICKER ===== */
+    .ticker-section {
+      background: #FF7F95;
+      overflow: hidden;
+      padding: 10px 0;
+    }
+    .ticker-track {
+      display: flex;
+      white-space: nowrap;
+      animation: tickerScroll 20s linear infinite;
+    }
+    .ticker-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 20px;
+    }
+    .ticker-item span {
+      color: #fff;
+      font-size: 16px;
+      font-weight: 500;
+    }
+    .ticker-item img { width: 32px; height: 32px; }
+    @keyframes tickerScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ===== CARDS SECTION ===== */
+    .cards-section { padding: 60px 0 0; background: #F3F3F3; }
+    .cards-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .cards-header h2 {
+      font-size: 28px;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+    .cards-header h2 span { color: #FF7F95; }
+    .cards-header p {
+      font-size: 18px;
+      font-weight: 500;
+      margin-top: 10px;
+      line-height: 1.4;
+    }
+    @media (max-width: 640px) {
+      .cards-header h2 { font-size: 22px; }
+      .cards-header p { font-size: 16px; }
+    }
+
+    .cards-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      justify-content: center;
+    }
+    .course-card {
+      width: calc((100% - 80px) / 3);
+      max-width: 380px;
+      background: #fff;
+      border-radius: 30px;
+      overflow: hidden;
+      flex: 0 0 auto;
+    }
+    .course-card img.cover { width: 100%; height: auto; display: block; }
+    .course-card-body {
+      padding: 16px 20px 24px;
+      color: rgba(40,40,40,0.8);
+      font-size: 16px;
+      line-height: 1.4;
+    }
+    .course-card-body strong { font-weight: 700; color: #000; }
+    .course-card-body p + p { margin-top: 8px; }
+
+    .course-card-list {
+      list-style: none;
+      padding: 0;
+      margin: 16px 0;
+    }
+    .course-card-list li {
+      position: relative;
+      padding-left: 34px;
+      margin-bottom: 10px;
+      font-size: 15px;
+    }
+    .course-card-list li::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0;
+      width: 20px; height: 20px;
+      background: url('https://fs.getcourse.ru/fileservice/file/download/a/934144/sc/148/h/d5f1c74a29a91afe4653b37c9f184420.png') center/contain no-repeat;
+    }
+
+    .accordion-btn {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      width: 100%;
+      text-align: left;
+      padding: 12px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      color: rgba(40,40,40,0.8);
+    }
+    .accordion-icon {
+      width: 20px; height: 20px;
+      display: inline-block;
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12 5v14M5 12h14' fill='none' stroke='%23FF7F95' stroke-width='2'/%3E%3C/svg%3E");
+    }
+    .accordion-btn.active .accordion-icon {
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M5 12h14' fill='none' stroke='%23FF7F95' stroke-width='2'/%3E%3C/svg%3E");
+    }
+    .accordion-content {
+      display: none;
+      padding: 0 0 12px;
+      font-size: 14px;
+      color: rgba(40,40,40,0.7);
+      line-height: 1.4;
+    }
+    .accordion-content.open { display: block; }
+
+    @media (max-width: 768px) {
+      .cards-grid { gap: 20px; }
+      .course-card { width: 100%; max-width: 100%; }
+    }
+
+    /* ===== SLIDER (480 000 женщин) ===== */
+    .slider-section {
+      padding: 60px 0;
+      background: #F3F3F3;
+    }
+    .slider-section h2 {
+      font-size: 28px; font-weight: 600; text-align: center; margin-bottom: 20px;
+      line-height: 1.2;
+    }
+    .slider-section h2 span { color: #FF7F95; }
+    @media (max-width: 640px) { .slider-section h2 { font-size: 22px; } }
+
+    .slider-block {
+      border-radius: 30px; padding: 15px; background: #fff;
+      max-width: 640px; margin: 0 auto; overflow: hidden;
+    }
+    .slider-wrap {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      scroll-snap-type: x mandatory;
+    }
+    .slider-wrap::-webkit-scrollbar { height: 6px; }
+    .slider-wrap::-webkit-scrollbar-thumb { background: #FF7F95; border-radius: 3px; }
+    .slider-item {
+      flex: 0 0 auto;
+      scroll-snap-align: start;
+    }
+    .slider-item img {
+      height: 400px;
+      border-radius: 15px;
+      object-fit: cover;
+    }
+    .slider-hint {
+      font-size: 12px; color: #FF7F95; text-align: center; margin-top: 10px;
+    }
+
+    /* ===== GIFTS (Заберите ещё два подарка) ===== */
+    .gifts-section { padding: 60px 0 0; background: #F3F3F3; }
+    .gifts-section h2 {
+      font-size: 28px; font-weight: 600; text-align: center; margin-bottom: 30px;
+      line-height: 1.2;
+    }
+    .gifts-section h2 span { color: #FF7F95; }
+    @media (max-width: 640px) { .gifts-section h2 { font-size: 22px; } }
+
+    .gifts-grid {
+      display: flex; flex-wrap: wrap; gap: 40px; justify-content: center;
+    }
+    .gift-card {
+      width: calc((100% - 80px) / 3);
+      max-width: 380px;
+      background: #fff;
+      border-radius: 30px;
+      overflow: hidden;
+      flex: 0 0 auto;
+    }
+    .gift-card img.cover { width: 100%; height: auto; display: block; }
+    .gift-card-body { padding: 16px 20px 24px; }
+    .gift-card-body p { font-size: 16px; color: rgba(40,40,40,0.8); margin-bottom: 8px; }
+    .gift-card-list {
+      list-style: none; padding: 0; margin: 0;
+    }
+    .gift-card-list li {
+      position: relative; padding-left: 34px; margin-bottom: 10px;
+      font-size: 15px; color: rgba(40,40,40,0.8);
+    }
+    .gift-card-list li::before {
+      content: '';
+      position: absolute; left: 0; top: 0;
+      width: 20px; height: 20px;
+      background: url('https://fs.getcourse.ru/fileservice/file/download/a/934144/sc/148/h/d5f1c74a29a91afe4653b37c9f184420.png') center/contain no-repeat;
+    }
+    @media (max-width: 768px) {
+      .gifts-grid { gap: 20px; }
+      .gift-card { width: 100%; max-width: 100%; }
+    }
+
+    /* ===== GOALS (Закройте любую свою цель) ===== */
+    .goals-section { padding: 60px 0; background: #F3F3F3; }
+    .goals-section h2 {
+      font-size: 28px; font-weight: 600; text-align: center; margin-bottom: 20px;
+      line-height: 1.2;
+    }
+    .goals-section h2 span { color: #FF7F95; }
+    @media (max-width: 640px) { .goals-section h2 { font-size: 22px; } }
+
+    .goals-card {
+      border-radius: 30px; padding: 15px; background: #fff;
+      max-width: 640px; margin: 0 auto; font-size: 16px;
+    }
+    .goal-item {
+      display: flex; align-items: flex-start; gap: 12px; margin-bottom: 10px;
+    }
+    .goal-item:last-child { margin-bottom: 0; }
+    .goal-item img { width: 30px; height: 30px; flex-shrink: 0; object-fit: contain; }
+    .goal-item .accent { font-weight: 500; color: #000; font-size: 16px; }
+    .goal-text { color: #555; line-height: 1.4; }
+    .goal-text .accent { display: block; }
+
+    .goals-note {
+      text-align: center; margin-top: 20px;
+      font-size: 16px; font-weight: 500; color: #FF7F95;
+    }
+
+    /* ===== ABOUT KATYA ===== */
+    .about-section { padding: 60px 0; background: #F3F3F3; }
+    .about-section h2 {
+      font-size: 28px; font-weight: 600; text-align: center; margin-bottom: 20px;
+      line-height: 1.2;
+    }
+    .about-section h2 span { color: #FF7F95; }
+    @media (max-width: 640px) { .about-section h2 { font-size: 22px; } }
+
+    .about-card {
+      border-radius: 30px; padding: 15px; background: #fff;
+      max-width: 640px; margin: 0 auto;
+    }
+    .about-card .info-item { font-size: 16px; }
+    .about-card .info-item .accent { font-size: 16px; }
+    .about-card img.about-photo {
+      width: 100%; margin-top: 20px; border-radius: 20px;
+    }
+
+    /* ===== TARIFF CARD ===== */
+    .tariff-section {
+      padding: 60px 0 30px;
+      background: rgba(255,127,149,0.12);
+    }
+    .tariff-section h2 {
+      font-size: 36px; font-weight: 600; text-align: center; margin-bottom: 20px;
+      line-height: 1.2; color: #000;
+    }
+    .tariff-section h2 span { color: #FF7F95; }
+    @media (max-width: 640px) { .tariff-section h2 { font-size: 26px; } }
+
+    .tariff-card {
+      border-radius: 30px; padding: 20px; background: #fff;
+      max-width: 640px; margin: 0 auto;
+    }
+    .tariff-divider { height: 1px; background: rgba(255,127,149,0.3); margin-bottom: 20px; }
+    .tariff-price-row {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      margin-bottom: 5px;
+    }
+    .tariff-price-new { font-size: 36px; font-weight: 500; }
+    .tariff-price-old {
+      font-size: 24px; font-weight: 500; color: rgba(0,0,0,0.5);
+      position: relative;
+    }
+    .tariff-price-old::after {
+      content: ''; position: absolute; left: 0; right: 0; top: 50%;
+      height: 1px; background: #FF7F95;
+    }
+    .tariff-info-row {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      margin-bottom: 16px;
+    }
+    .tariff-period { font-size: 16px; font-weight: 500; }
+    .tariff-discount { font-size: 14px; font-weight: 500; color: #FF7F95; }
+    .tariff-monthly {
+      font-size: 14px; font-weight: 500; text-align: right; margin-bottom: 20px;
+    }
+    .tariff-subtitle { font-size: 18px; font-weight: 500; margin-bottom: 16px; }
+    .tariff-list-item {
+      display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px;
+    }
+    .tariff-list-item img { width: 30px; height: 30px; flex-shrink: 0; }
+    .tariff-list-item span { font-size: 16px; line-height: 1.4; }
+
+    /* ===== SUPPORT ICONS ===== */
+    .support-section { padding: 60px 0; background: #F3F3F3; }
+    .support-section h2 {
+      font-size: 28px; font-weight: 600; text-align: center; margin-bottom: 10px;
+    }
+    @media (max-width: 640px) { .support-section h2 { font-size: 22px; } }
+    .support-desc { text-align: center; font-size: 18px; font-weight: 500; margin-bottom: 20px; }
+    .support-icons {
+      display: flex; flex-wrap: wrap; gap: 20px; justify-content: center;
+    }
+    .support-icon {
+      width: 60px; height: 60px; border-radius: 15px;
+      background-size: cover; background-position: center;
+    }
+    @media (max-width: 640px) {
+      .support-icon { width: 50px; height: 50px; }
+    }
+
+    /* ===== INSTALLMENT ===== */
+    .installment-section { padding: 60px 0; background: rgba(255,127,149,0.12); }
+    .installment-section h2 {
+      font-size: 28px; font-weight: 600; text-align: center; margin-bottom: 10px;
+      line-height: 1.2;
+    }
+    .installment-section h2 span { color: #FF7F95; }
+    .installment-section p.installment-sub {
+      text-align: center; font-size: 18px; font-weight: 500; margin-bottom: 30px;
+    }
+    .installment-items {
+      max-width: 640px; margin: 0 auto 30px;
+    }
+    .installment-item {
+      display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px;
+    }
+    .installment-item img { width: 30px; height: 30px; flex-shrink: 0; }
+    .installment-item span { font-size: 16px; line-height: 1.4; }
+
+    /* ===== FAQ ===== */
+    .faq-section { padding: 60px 0; background: #F3F3F3; }
+    .faq-section h2 {
+      font-size: 24px; font-weight: 600; text-align: center; margin-bottom: 20px;
+    }
+    .faq-wrap { max-width: 640px; margin: 0 auto; }
+    .faq-item {
+      border-bottom: 1px solid #ddd; padding: 12px 0;
+    }
+    .faq-question {
+      display: flex; justify-content: space-between; align-items: center;
+      cursor: pointer; font-weight: 500; transition: color 0.3s;
+    }
+    .faq-question:hover { color: #FF7F95; }
+    .faq-icon { font-size: 22px; transition: transform 0.3s; margin-left: 12px; }
+    .faq-answer {
+      max-height: 0; overflow: hidden; transition: max-height 0.4s ease;
+    }
+    .faq-item.active .faq-answer { max-height: 500px; padding-top: 8px; }
+    .faq-item.active .faq-icon { transform: rotate(45deg); }
+
+    /* ===== FINAL CTA ===== */
+    .final-cta { padding: 60px 0; background: rgba(255,127,149,0.12); }
+    .final-cta h2 {
+      font-size: 28px; font-weight: 600; text-align: center; margin-bottom: 10px;
+      line-height: 1.2;
+    }
+    .final-cta h2 span { color: #FF7F95; }
+    .final-cta p { text-align: center; font-size: 18px; font-weight: 500; margin-bottom: 10px; }
+    .final-price-box { text-align: center; margin-bottom: 30px; }
+    .final-price-box del { font-size: 24px; color: #999; font-weight: 600; }
+    .final-price-box .current { font-size: 32px; color: #FF7F95; font-weight: 600; margin-left: 8px; }
+
+    /* ===== FORM ===== */
+    .form-section { padding: 60px 0; background: #F3F3F3; }
+    .form-header { text-align: center; margin-bottom: 30px; }
+    .form-header h2 { font-size: 28px; font-weight: 600; line-height: 1.2; }
+    .form-header h2 span { color: #FF7F95; }
+    .form-header p { font-size: 16px; font-weight: 500; margin-top: 10px; }
+    @media (max-width: 640px) { .form-header h2 { font-size: 22px; } }
+
+    .order-form { background: #fff; border-radius: 30px; padding: 30px; max-width: 640px; margin: 0 auto; }
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-size: 14px; font-weight: 500; margin-bottom: 4px; color: #333; }
+    .form-group input {
+      width: 100%; padding: 18px 20px; border: 1px solid #D6DBD6;
+      border-radius: 8px; font-size: 16px; font-weight: 500;
+      font-family: 'Montserrat', sans-serif; outline: none;
+      transition: border-color 0.3s; background: #fff; color: #000;
+    }
+    .form-group input:focus { border-color: #FF7F95; }
+    .form-group input::placeholder { color: #8C8C8C; font-weight: 500; }
+
+    .form-checkbox {
+      display: flex; align-items: flex-start; gap: 10px;
+      margin-bottom: 14px; font-size: 13px; color: #909090; line-height: 1.3;
+    }
+    .form-checkbox input[type="checkbox"] {
+      width: 18px; height: 18px; flex-shrink: 0; margin-top: 1px; accent-color: #FF7F95;
+    }
+    .form-checkbox a { color: #db3f20; text-decoration: underline; }
+
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .form-success {
+      display: none; text-align: center; padding: 40px 20px;
+      background: #fff; border-radius: 30px; max-width: 640px; margin: 0 auto;
+    }
+    .form-success h3 { font-size: 24px; color: #FF7F95; margin-bottom: 10px; }
+    .form-success p { font-size: 16px; color: #555; }
+
+    @media (max-width: 640px) { .order-form { padding: 20px; } }
+
+    /* ===== NOTIFICATION ===== */
+    .notif-box {
+      position: fixed; right: 20px; bottom: 20px; width: 320px;
+      background: #fff; border-radius: 14px; box-shadow: 0 4px 18px rgba(0,0,0,0.18);
+      padding: 16px; display: flex; align-items: flex-start; gap: 12px;
+      opacity: 0; pointer-events: none; transform: translateY(20px);
+      transition: all 0.4s ease; z-index: 99999;
+    }
+    .notif-box.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    .notif-avatar {
+      width: 48px; height: 48px; border-radius: 50%; background: #FF7F95;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-weight: 700; font-size: 18px; flex-shrink: 0;
+    }
+    .notif-content { display: flex; flex-direction: column; font-size: 14px; line-height: 1.3; }
+    .notif-title { font-weight: 700; margin-bottom: 2px; }
+    .notif-time { font-size: 12px; opacity: 0.7; margin-top: 4px; }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      padding: 30px 20px; background: #F3F3F3;
+      border-top: 1px solid #e0e0e0;
+    }
+    .footer-content { max-width: 900px; margin: 0 auto; }
+    .footer p, .footer a { font-size: 14px; color: #878787; line-height: 1.6; }
+    .footer strong { color: #444; font-size: 16px; }
+    .footer a { text-decoration: none; }
+    .footer a:hover { text-decoration: underline; }
+    .footer .police { margin-top: 10px; }
+    .footer .police a { display: block; }
+  </style>
+</head>
+<body>
+
+  <!-- ====== NOTIFICATION (соц.доказательство) ====== -->
+  <div class="notif-box" id="notifBox">
+    <div class="notif-avatar" id="notifAvatar">НВ</div>
+    <div class="notif-content">
+      <div class="notif-title" id="notifName">Наталья В.</div>
+      <div id="notifAction">купила набор программ</div>
+      <div class="notif-time" id="notifTime">7 минут назад · Москва</div>
+    </div>
+  </div>
+
+  <!-- ====== HERO ====== -->
+  <section class="hero" id="hero">
+    <div class="container">
+      <div class="hero-content">
+        <h1 class="hero-title">
+          ВЕРНИТЕ СЕБЕ<br>
+          <span>ТЕЛО,</span> В КОТОРОМ<br>
+          ВАМ ХОРОШО
+        </h1>
+        <p class="hero-subtitle">
+          5 легендарных программ Кати Усмановой,<br>
+          пересобранные под вашу жизнь <span>со скидкой 91%.</span><br><br>
+          Дома, по 20–30 минут, а заботу о питании мы берём на себя.
+        </p>
+        <a href="#form" class="btn">УЗНАТЬ ПОДРОБНЕЕ</a>
+        <p class="hero-vpn"><span class="blink">Для стабильной работы сайта отключайте VPN!</span></p>
+        <p class="hero-timer-label">До конца распродажи осталось:</p>
+        <div class="hero-timer"><span id="heroCountdown"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== INFO: "Если раньше не получалось" (десктоп) ====== -->
+  <section class="info-section hidden-mobile" id="info-desktop">
+    <div class="container">
+      <h2>Если раньше не получалось,<br><span>дело не в вас</span></h2>
+      <div class="info-card">
+        <div class="info-item">
+          <img src="https://fs.getcourse.ru/fileservice/file/download/a/934144/sc/148/h/d5f1c74a29a91afe4653b37c9f184420.png" alt="">
+          <div><span class="accent">Мы пересобрали легендарные программы Кати Усмановой</span><br>под вашу реальность. Базу, проверенную сотнями тысяч учениц, оставили. А всё, что вызывало стресс и желание бросить, убрали.</div>
+        </div>
+        <div class="info-item">
+          <img src="https://fs.getcourse.ru/fileservice/file/download/a/934144/sc/148/h/d5f1c74a29a91afe4653b37c9f184420.png" alt="">
+          <div><span class="accent">Больше не нужно выбирать</span><br>между собой, семьёй и работой. Рутину по питанию и планированию мы забираем на себя. Вам остаётся тело, которое снова нравится, и удовольствие от движения.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== INFO: мобильная версия ====== -->
+  <section class="info-section hidden-desktop info-section-mobile" id="info-mobile">
+    <div class="container">
+      <h2>Если раньше не получалось,<br><span>дело не в вас</span></h2>
+      <div class="info-card">
+        <div class="info-item">
+          <img src="https://fs.getcourse.ru/fileservice/file/download/a/934144/sc/148/h/d5f1c74a29a91afe4653b37c9f184420.png" alt="">
+          <div><span class="accent">Мы пересобрали легендарные программы Кати Усмановой</span><br>под вашу реальность.</div>
+        </div>
+        <div class="info-item">
+          <img src="https://fs.getcourse.ru/fileservice/file/download/a/934144/sc/148/h/d5f1c74a29a91afe4653b37c9f184420.png" alt="">
+          <div><span class="accent">Больше не нужно выбирать</span><br>между собой, семьёй и работой.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== TICKER ====== -->
+  <section class="ticker-section">
+    <div class="ticker-track" id="tickerTrack">
+      <!-- будет заполнен JS -->
+    </div>
+  </section>
+
+  <!-- ====== CARDS: 5 ПРОГРАММ ====== -->
+  <section class="cards-section" id="programs">
+    <div class="container">
+      <div class="cards-header">
+        <h2><span>Заберите сразу пять программ</span><br>под всё тело</h2>
+        <p>Не одна задача, а полный комплект. Живот, ягодицы, целлюлит, лишний вес, общая стройность. Миксуйте между собой и занимайтесь тем, что хочется именно сегодня.</p>
+      </div>
+      <div class="cards-grid" id="cardsGrid"></div>
+    </div>
+    <div style="text-align:center; padding:30px 0 60px; background:#F3F3F3;">
+      <p style="font-size:18px;font-weight:500;margin-bottom:20px;">Старт сразу после оплаты.<br>Доступ ко всем программам на 6 месяцев.</p>
+      <a href="#form" class="btn">ЗАБРАТЬ ПЯТЬ ПРОГРАММ</a>
+    </div>
+  </section>
+
+  <!-- ====== SLIDER: 480 000 женщин (десктоп) ====== -->
+  <section class="slider-section hidden-mobile" id="slider-desktop">
+    <div class="container">
+      <h2><span>480 000 женщин</span><br>уже прошли эти программы</h2>
+      <div class="slider-block">
+        <div class="slider-wrap" id="sliderWrap1"></div>
+        <div class="slider-hint">Листай вправо →</div>
+        <div style="height:20px"></div>
+        <div class="slider-wrap" id="sliderWrap2"></div>
+        <div class="slider-hint">Листай вправо →</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== SLIDER: мобильная версия ====== -->
+  <section class="slider-section hidden-desktop" id="slider-mobile">
+    <div class="container">
+      <h2><span>480 000 женщин</span><br>уже прошли эти программы</h2>
+      <div class="slider-block">
+        <div class="slider-wrap" id="sliderWrapM1"></div>
+        <div class="slider-hint">Листай вправо →</div>
+        <div style="height:20px"></div>
+        <div class="slider-wrap" id="sliderWrapM2"></div>
+        <div class="slider-hint">Листай вправо →</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== GIFTS: Заберите ещё два подарка (десктоп) ====== -->
+  <section class="gifts-section hidden-mobile" id="gifts-desktop">
+    <div class="container">
+      <h2>Заберите ещё <span>два подарка</span></h2>
+      <div class="gifts-grid" id="giftsGrid"></div>
+    </div>
+  </section>
+
+  <!-- ====== GIFTS: мобильная ====== -->
+  <section class="gifts-section hidden-desktop" id="gifts-mobile">
+    <div class="container">
+      <h2>Заберите ещё <span>два подарка</span></h2>
+      <div class="gifts-grid" id="giftsGridM"></div>
+    </div>
+  </section>
+
+  <!-- ====== GOALS (десктоп) ====== -->
+  <section class="goals-section hidden-mobile" id="goals-desktop">
+    <div class="container">
+      <h2>Закройте <span>любую свою цель</span></h2>
+      <div class="goals-card" id="goalsCard"></div>
+      <p class="goals-note">Не нужно выбирать одну программу. За год вы пройдёте столько, сколько захотите.</p>
+    </div>
+  </section>
+
+  <!-- ====== GOALS (мобильная) ====== -->
+  <section class="goals-section hidden-desktop" id="goals-mobile">
+    <div class="container">
+      <h2>Закройте <span>любую свою цель</span></h2>
+      <div class="goals-card" id="goalsCardM"></div>
+      <p class="goals-note">Не нужно выбирать одну программу. За год вы пройдёте столько, сколько захотите.</p>
+    </div>
+  </section>
+
+  <!-- ====== ABOUT KATYA (десктоп) ====== -->
+  <section class="about-section hidden-mobile" id="about-desktop">
+    <div class="container">
+      <h2><span>Катя прошла</span> этот путь сама</h2>
+      <div class="about-card" id="aboutCard"></div>
+    </div>
+  </section>
+
+  <!-- ====== ABOUT KATYA (мобильная) ====== -->
+  <section class="about-section hidden-desktop" id="about-mobile">
+    <div class="container">
+      <h2><span>Катя прошла</span> этот путь сама</h2>
+      <div class="about-card" id="aboutCardM"></div>
+    </div>
+  </section>
+
+  <!-- ====== TARIFF ====== -->
+  <section class="tariff-section" id="tariff">
+    <div class="container">
+      <h2>Всё уже собрано.<br><span>Осталось начать</span></h2>
+      <p style="text-align:center;font-size:16px;font-weight:500;margin-bottom:5px;">Старт сразу после оплаты</p>
+      <p style="text-align:center;font-size:14px;font-weight:500;margin-bottom:16px;">Акция завершится через:</p>
+      <p style="text-align:center;font-size:40px;font-weight:400;color:#4D2822;margin-bottom:20px;" id="tariffCountdown"></p>
+      <div class="tariff-card">
+        <div class="tariff-divider"></div>
+        <div class="tariff-price-row">
+          <div class="tariff-price-new">4 800 ₽</div>
+          <div class="tariff-price-old">51 230 ₽</div>
+        </div>
+        <div class="tariff-info-row">
+          <div class="tariff-period">Срок доступа: 6 месяцев</div>
+          <div class="tariff-discount">скидка 91%</div>
+        </div>
+        <div class="tariff-monthly">Рассрочка от 800 ₽ в месяц<br>без процентов и переплат.</div>
+        <div class="tariff-subtitle">В наборе:</div>
+        <div class="tariff-list-item">
+          <img src="https://fs.getcourse.ru/fileservice/file/download/a/934144/sc/148/h/d5f1c74a29a91afe4653b37c9f184420.png" alt="">
+          <span>5 марафонов и курсов Кати Усмановой</span>
+        </div>
+        <div class="tariff-list-item">
+          <img src="https://fs.getcourse.ru/fileservice/file/download/a/934144/sc/148/h/d5f1c74a29a91afe4653b37c9f184420.png" alt="">
+          <span>5 дыхательных тренировок от Стаса Свободы</span>
+        </div>
+        <div class="tariff-list-item">
+          <img src="https://fs.getcourse.ru/fileservice/file/download/a/934144/sc/148/h/d5f1c74a29a91afe4653b37c9f184420.png" alt="">
+          <span>Детские тренировки 3–14 лет</span>
+        </div>
+        <div style="text-align:center;margin-top:20px;">
+          <a href="#form" class="btn btn-sm">ЗАБРАТЬ НАБОР</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== SUPPORT ====== -->
+  <section class="support-section hidden-mobile" id="support-desktop">
+    <div class="container">
+      <h2>НЕ ПОЛУЧАЕТСЯ ОПЛАТИТЬ?</h2>
+      <p class="support-desc">Напишите в поддержку, поможем оформить заказ вручную.</p>
+      <div class="support-icons">
+        <a href="https://t.me/UsmanovaSport_bot" target="_blank"><div class="support-icon" style="background-image:url('https://fs.getcourse.ru/fileservice/file/download/a/656842/sc/91/h/8fec80b0270502eee473a97d551b0561.svg')"></div></a>
+        <a href="https://vk.ru/usmanovateam" target="_blank"><div class="support-icon" style="background-image:url('https://fs.getcourse.ru/fileservice/file/download/a/656842/sc/200/h/c25f8ab693de5b24cfd8c069917051b5.svg')"></div></a>
+        <a href="mailto:help@usmanovasport.ru"><div class="support-icon" style="background-image:url('https://fs.getcourse.ru/fileservice/file/download/a/656842/sc/314/h/162edcaeb5a552d600eb62fbc50e622c.svg')"></div></a>
+        <a href="https://max.ru/id7734434533_1_bot" target="_blank"><div class="support-icon" style="background-image:url('https://fs.getcourse.ru/fileservice/file/download/a/934144/sc/140/h/2e4566e258654949d8dff68c39757fcb.png')"></div></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== SUPPORT (мобильная) ====== -->
+  <section class="support-section hidden-desktop" id="support-mobile">
+    <div class="container">
+      <h2>НЕ ПОЛУЧАЕТСЯ ОПЛАТИТЬ?</h2>
+      <p class="support-desc">Напишите в поддержку, поможем оформить заказ вручную.</p>
+      <div class="support-icons">
+        <a href="https://t.me/UsmanovaSport_bot" target="_blank"><div class="support-icon" style="background-image:url('https://fs.getcourse.ru/fileservice/file/download/a/656842/sc/91/h/8fec80b0270502eee473a97d551b0561.svg')"></div></a>
+        <a href="https://vk.ru/usmanovateam" target="_blank"><div class="support-icon" style="background-image:url('https://fs.getcourse.ru/fileservice/file/download/a/656842/sc/200/h/c25f8ab693de5b24cfd8c069917051b5.svg')"></div></a>
+        <a href="mailto:help@usmanovasport.ru"><div class="support-icon" style="background-image:url('https://fs.getcourse.ru/fileservice/file/download/a/656842/sc/314/h/162edcaeb5a552d600eb62fbc50e622c.svg')"></div></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== INSTALLMENT ====== -->
+  <section class="installment-section hidden-mobile" id="installment-desktop">
+    <div class="container">
+      <h2>Начните за <span>800 руб. в месяц.</span></h2>
+      <p class="installment-sub">Не нужно копить. Не нужно ждать зарплаты.</p>
+      <div class="installment-items" style="max-width:640px;margin:0 auto 30px;">
+        <div class="installment-item">
+          <img src="https://fs.getcourse.ru/fileservice/file/download/a/934144/sc/148/h/d5f1c74a29a91afe4653b37c9f184420.png" alt="">
+          <span>Без переплат. Ровно столько, сколько в цене.</span>
+        </div>
+        <div class="installment-item">
+          <img src="https://fs.getcourse.ru/fileservice/file/download/a/934144/sc/148/h/d5f1c74a29a91afe4653b37c9f184420.png" alt="">
+          <span>Оформление за 2 минуты онлайн.</span>
+        </div>
+        <div class="installment-item">
+          <img src="https://fs.getcourse.ru/fileservice/file/download/a/934144/sc/148/h/d5f1c74a29a91afe4653b37c9f184420.png" alt="">
+          <span>Доступ открывается сразу после оплаты.</span>
+        </div>
+      </div>
+      <div style="text-align:center;">
+        <a href="#form" class="btn btn-sm" style="max-width:400px;">ОФОРМИТЬ В РАССРОЧКУ</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== INSTALLMENT (мобильная) ====== -->
+  <section class="installment-section hidden-desktop" id="installment-mobile">
+    <div class="container">
+      <h2>Начните за <span>800 руб. в месяц.</span></h2>
+      <p class="installment-sub">Не нужно копить. Не нужно ждать зарплаты.</p>
+      <div class="installment-items">
+        <div class="installment-item">
+          <img src="https://fs.getcourse.ru/fileservice/file/download/a/934144/sc/148/h/d5f1c74a29a91afe4653b37c9f184420.png" alt="">
+          <span>Без переплат. Ровно столько, сколько в цене.</span>
+        </div>
+        <div class="installment-item">
+          <img src="https://fs.getcourse.ru/fileservice/file/download/a/934144/sc/148/h/d5f1c74a29a91afe4653b37c9f184420.png" alt="">
+          <span>Оформление за 2 минуты онлайн.</span>
+        </div>
+        <div class="installment-item">
+          <img src="https://fs.getcourse.ru/fileservice/file/download/a/934144/sc/148/h/d5f1c74a29a91afe4653b37c9f184420.png" alt="">
+          <span>Доступ открывается сразу после оплаты.</span>
+        </div>
+      </div>
+      <div style="text-align:center;">
+        <a href="#form" class="btn btn-sm" style="max-width:400px;">ОФОРМИТЬ В РАССРОЧКУ</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== FAQ ====== -->
+  <section class="faq-section" id="faq">
+    <div class="container">
+      <h2>Отвечаем на вопросы</h2>
+      <div class="faq-wrap" id="faqWrap"></div>
+    </div>
+  </section>
+
+  <!-- ====== FINAL CTA ====== -->
+  <section class="final-cta hidden-mobile" id="final-cta-desktop">
+    <div class="container">
+      <h2><span>Верните себе тело,</span> в котором вам хорошо</h2>
+      <p>5 программ + дыхательные тренировки Стаса + детские</p>
+      <div class="final-price-box">
+        <del>51 230₽</del>
+        <span class="current">4 800₽</span> (скидка 91%)
+      </div>
+      <p style="font-size:16px;font-weight:500;margin-bottom:20px;">Старт сразу после оплаты. Доступ на 6 месяцев.</p>
+      <div style="text-align:center;">
+        <a href="#form" class="btn">ЗАБРАТЬ НАБОР СО СКИДКОЙ 91%</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== FINAL CTA (мобильная) ====== -->
+  <section class="final-cta hidden-desktop" id="final-cta-mobile">
+    <div class="container">
+      <h2><span>Верните себе тело,</span><br>в котором вам хорошо</h2>
+      <p style="font-size:16px;">5 программ + дыхательные тренировки Стаса + детские</p>
+      <div class="final-price-box">
+        <del>51 230₽</del>
+        <span class="current">4 800₽</span> (скидка 91%)
+      </div>
+      <p style="font-size:14px;font-weight:500;margin-bottom:20px;">Старт сразу после оплаты. Доступ на 6 месяцев.</p>
+      <div style="text-align:center;">
+        <a href="#form" class="btn">ЗАБРАТЬ НАБОР СО СКИДКОЙ 91%</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== FORM ====== -->
+  <section class="form-section" id="form">
+    <div class="container">
+      <div class="form-header">
+        <h2>Оставьте заявку,<br><span>чтобы получить доступ</span></h2>
+        <p>Старт сразу после оплаты. Доступ ко всем программам на 6 месяцев.</p>
+      </div>
+      <div class="order-form" id="orderForm">
+        <form id="leadForm" novalidate>
+          <div class="form-group">
+            <label for="name">Ваше имя *</label>
+            <input type="text" id="name" name="name" placeholder="Введите имя" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Email *</label>
+            <input type="email" id="email" name="email" placeholder="Введите email" required>
+          </div>
+          <div class="form-group">
+            <label for="phone">Телефон</label>
+            <input type="tel" id="phone" name="phone" placeholder="+7 (999) 999-99-99">
+          </div>
+          <div class="form-checkbox">
+            <input type="checkbox" id="agree1" checked required>
+            <label for="agree1">Я согласен с условиями&nbsp;<a href="#" target="_blank">Оферты</a></label>
+          </div>
+          <div class="form-checkbox">
+            <input type="checkbox" id="agree2" checked>
+            <label for="agree2">Я согласен на получение информационных и маркетинговых рассылок (вы в любой момент можете отказаться от получения писем в личном кабинете)</label>
+          </div>
+          <button type="submit" class="btn btn-sm" id="submitBtn">ЗАБРАТЬ ПЯТЬ ПРОГРАММ</button>
+        </form>
+      </div>
+      <div class="form-success" id="formSuccess">
+        <h3>Спасибо! Заявка принята</h3>
+        <p>Мы свяжемся с вами в ближайшее время.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== FOOTER ====== -->
+  <footer class="footer" id="footer">
+    <div class="footer-content">
+      <p><strong>©️ ООО «Онлайн Фитнес», 2020 — 2026.</strong></p>
+      <p>ИНН 7734434533<br>КПП 773401001<br>ОГРН 1207700175209</p>
+      <p>г.Москва, ул.Щукинская, д.2, этаж/офис цокольный/32</p>
+      <div class="police">
+        <a href="https://usmanovafit.gymteam.ru/cms/system/contact">Служба заботы</a>
+        <a href="https://usmanovafit.gymteam.ru/oferta_fitnes">Оферта</a>
+        <a href="https://usmanovafit.gymteam.ru/protection_fitnes" target="_blank">Политика конфиденциальности</a>
+        <a href="https://usmanovafit.gymteam.ru/personaldata" target="_blank">Согласие на обработку персональных данных</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // =============================================
+    // COUNTDOWN
+    // =============================================
+    (function() {
+      function initCountdown(elId, finishStr) {
+        var el = document.getElementById(elId);
+        if (!el) return;
+        var parts = finishStr.split(/[^0-9]/);
+        var finish;
+        if (parseInt(parts[2],10) > 2000) {
+          finish = new Date(parts[2], parts[1]-1, parts[0], parts[3], parts[4], parts[5]||0);
+        } else {
+          finish = new Date(parts[0], parts[1]-1, parts[2], parts[3], parts[4], parts[5]||0);
+        }
+        function pad(n) { return n<10 ? '0'+n : ''+n; }
+        function update() {
+          var diff = finish - new Date();
+          if (diff <= 0) { el.textContent = 'Акция завершена'; return; }
+          var d = Math.floor(diff/86400000);
+          var h = Math.floor((diff%86400000)/3600000);
+          var m = Math.floor((diff%3600000)/60000);
+          var s = Math.floor((diff%60000)/1000);
+          el.textContent = d > 0 ? d+'д '+pad(h)+':'+pad(m)+':'+pad(s) : pad(h)+':'+pad(m)+':'+pad(s);
+        }
+        update();
+        setInterval(update, 1000);
+      }
+      initCountdown('heroCountdown', '2026-06-22 00:00');
+      initCountdown('tariffCountdown', '2026-06-22 00:00');
+    })();
+
+    // =============================================
+    // ACCORDION
+    // =============================================
+    document.addEventListener('click', function(e) {
+      var btn = e.target.closest('.accordion-btn');
+      if (!btn) return;
+      var target = document.getElementById(btn.getAttribute('data-target'));
+      if (target) {
+        target.classList.toggle('open');
+        btn.classList.toggle('active');
+      }
+    });
+
+    // =============================================
+    // TICKER
+    // =============================================
+    (function() {
+      var track = document.getElementById('tickerTrack');
+      if (!track) return;
+      var html = '';
+      for (var i = 0; i < 8; i++) {
+        html += '<div class="ticker-item"><span>ЦЕНА ДЕЙСТВУЕТ ТОЛЬКО В ДНИ РАСПРОДАЖИ</span><img src="https://fs.getcourse.ru/fileservice/file/download/a/934144/sc/243/h/ff58df834c2e240ab87a4e225d9b03f4.png" alt=""></div>';
+      }
+      track.innerHTML = html + html;
+    })();
+
+    // =============================================
+    // CARDS DATA
+    // =============================================
+    var cardsData = [
+      { img: 'https://fs.getcourse.ru/fileservice/file/download/a/934144/sc/10/h/1754f185e2e76c1b42078166a87b4d28.png', duration: '21 день', result: 'Минус размер, подтянутые руки, живот и ноги. Плюс понятное питание, которое не хочется бросить через неделю.', how: 'ежедневные тренировки по 20-40 минут', inv: 'Без инвентаря' },
+      { img: 'https://fs.getcourse.ru/fileservice/file/download/a/934144/sc/288/h/6e3307bdff24d0bdbfae95907a50b873.png', duration: '7 недель', result: 'Уходит жир, появляется выносливость и лёгкость во всём теле.', how: 'тренировки 4 раза в неделю для дома или зала — 30 дней подряд', inv: 'коврик, фитнес-резинки 10-22 кг, гантели до 15 кг, утяжелители 2 шт. по 1,5-3 кг' },
+      { img: 'https://fs.getcourse.ru/fileservice/file/download/a/934144/sc/250/h/eae89e85c0d1c23ca266709d079fc37c.png', duration: '21 день', result: 'Ровная кожа, тонус, подтянутый силуэт. Плюс техники самомассажа.', how: 'ежедневные тренировки по 15-30 минут — 21 день подряд', inv: 'коврик, фитнес-резинки, гантели до 15 кг, 2 утяжелителя, вакуумная банка, скребок гуаша или ложка' },
+      { img: 'https://fs.getcourse.ru/fileservice/file/download/a/934144/sc/46/h/89498097b96c190ae99e59ce2789173b.png', duration: '30 дней', result: 'Уже талия, крепкий пресс, ровная осанка и поддержка для спины.', how: 'тренировки через день по 20-40 минут — 30 дней подряд', inv: 'Без инвентаря' },
+      { img: 'https://fs.getcourse.ru/fileservice/file/download/a/934144/sc/155/h/863e88c0550ac20741d42dd9fdd9449c.png', duration: '30 дней', result: 'Округлая форма, проработанная внутренняя поверхность бедра, без «ушек».', how: '4 раза в неделю: умеренные, интенсивные и силовые классы', inv: 'коврик, фитнес-резинки, гантели до 15 кг, утяжелители 1,5-3 кг' }
+    ];
+
+    function renderCards(containerId) {
+      var grid = document.getElementById(containerId);
+      if (!grid) return;
+      grid.innerHTML = cardsData.map(function(c, i) {
+        return '<div class="course-card">' +
+          '<img class="cover" src="' + c.img + '" alt="Программа ' + (i+1) + '">' +
+          '<div class="course-card-body">' +
+          '<p><strong>Длительность:</strong> ' + c.duration + '</p>' +
+          '<p><strong>Результат:</strong></p>' +
+          '<ul class="course-card-list"><li>' + c.result + '</li></ul>' +
+          '<button class="accordion-btn" data-target="ch' + i + '"><span>Как все устроено</span><span class="accordion-icon"></span></button>' +
+          '<div class="accordion-content" id="ch' + i + '">' + c.how + '</div>' +
+          '<button class="accordion-btn" data-target="ci' + i + '"><span>Инвентарь:</span><span class="accordion-icon"></span></button>' +
+          '<div class="accordion-content" id="ci' + i + '">' + c.inv + '</div>' +
+          '</div></div>';
+      }).join('');
+    }
+    renderCards('cardsGrid');
+
+    // =============================================
+    // SLIDER IMAGES
+    // =============================================
+    var sliderImgs1 = [
+      'https://fs.getcourse.ru/fileservice/file/download/a/934144/sc/46/h/c45324852bf9d21c95d19bf39211d331.png',
+      'https://fs.getcourse.ru/fileservice/file/download/a/934144/sc/157/h/2373675fb74833dc50fac39c3d9e2c75.png',
+      'https://fs.getcourse.ru/fileservice/file/download/a/934144/sc/279/h/3449007b386ab3cadc4ac4486ae62fbd.png',
+      'https://fs.getcourse.ru/fileservice/file/download/a/934144/sc/133/h/adfdc87162c33c253620a8d67c2227b1.png',
+      'https://fs.getcourse.ru/fileservice/file/download/a/934144/sc/240/h/458af3255dea8d2146e687ca18cbab16.png',
+      'https://fs.getcourse.ru/fileservice/file/download/a/934144/sc/511/h/907477560e8f63f04e750a221fc0b235.jpg',
+      'https://fs.getcourse.ru/fileservice/file/download/a/934144/sc/360/h/c9e738df7f1af598de38a6e1ce37cf04.jpg',
+      'https://fs.getcourse.ru/fileservice/file/download/a/934144/sc/296/h/22a6abd9ce77c3464cb2740da2df899f.jpg',
+      'https://fs.getcourse.ru/fileservice/file/download/a/934144/sc/488/h/48f351d2ea180b7559919312d798e891.jpg',
+      'https://fs.getcourse.ru/fileservice/file/download/a/934144/sc/9/h/d4ff16f091d08c8564d2217b64137494.jpg',
+      'https://fs.getcourse.ru/fileservice/file/download/a/934144/sc/215/h/8bdaf6eff058f70e43168f09b7854d63.jpg',
+      'https://fs.getcourse.ru/fileservice/file/download/a/934144/sc/8/h/01f3d7f5980288406f6d72e18c2640c2.jpg',
+      'https://fs.getcourse.ru/fileservice/file/download/a/934144/sc/230/h/00e514e0e3b3fdbe1be94bcf17834472.jpg',
+      'https://fs.getcourse.ru/fileservice/file/download/a/934144/sc/223/h/c5defc337a52b380d14008a4db4b29b4.jpg',
+      'https://fs.getcourse.ru/fileservice/file/download/a/934144/sc/328/h/f228467abe36ba6bdbcae945c480da31.jpg',
+      'https://fs.getcourse.ru/fileservice/file/download/a/934144/sc/380/h/81afabdb0dced221ec6994c7803f51cf.jpg'
+    ];
+    var sliderImgs2 = [
+      'https://fs.getcourse.ru/fileservice/file/download/a/934144/sc/70/h/08e3e18cee3e99de60963f8593017207.png',
+      'https://fs.getcourse.ru/fileservice/file/download/a/934144/sc/179/h/9a253564c88dfe42655d87bf786aef75.png',
+      'https://fs.getcourse.ru/fileservice/file/download/a/934144/sc/218/h/d2b539fd011ef5b0030e3a9acb13e366.png',
+      'https://fs.getcourse.ru/fileservice/file/download/a/934144/sc/380/h/ed4c23ca4bbea78a710b2a519dff798a.png',
+      'https://fs.getcourse.ru/fileservice/file/download/a/934144/sc/169/h/5b957a209558dfe5d61fee47a747c159.png',
+      'https://fs.getcourse.ru/fileservice/file/download/a/934144/sc/430/h/9026483b7560609e8b5e03474d074c68.png',
+      'https://fs.getcourse.ru/fileservice/file/download/a/934144/sc/330/h/4eb43a29d1a6b833ad71efcc2ce9f360.png'
+    ];
+
+    function fillSlider(id, imgs) {
+      var wrap = document.getElementById(id);
+      if (!wrap) return;
+      wrap.innerHTML = imgs.map(function(src) {
+        return '<div class="slider-item"><img src="' + src + '" alt=""></div>';
+      }).join('');
+    }
+    fillSlider('sliderWrap1', sliderImgs1);
+    fillSlider('sliderWrap2', sliderImgs2);
+    fillSlider('sliderWrapM1', sliderImgs1);
+    fillSlider('sliderWrapM2', sliderImgs2);
+
+    // =============================================
+    // GIFTS
+    // =============================================
+    var giftsData = [
+      { img: 'https://fs.getcourse.ru/fileservice/file/download/a/934144/sc/323/h/4d2ddfd9dc1ddaca394b01f6c1106294.png', text: 'Снимают зажимы, помогают восстанавливаться и держать ровный ритм. По 5–10 минут, можно делать в любой день.' },
+      { img: 'https://fs.getcourse.ru/fileservice/file/download/a/934144/sc/192/h/0018f5e36aae53d4fac23f439ee29922.png', text: 'Ребёнок занимается рядом по своей короткой игровой программе, пока вы тренируетесь по своей. Время не отнимается у семьи.' }
+    ];
+
+    function renderGifts(id) {
+      var grid = document.getElementById(id);
+      if (!grid) return;
+      grid.innerHTML = giftsData.map(function(g) {
+        return '<div class="gift-card">' +
+          '<img class="cover" src="' + g.img + '" alt="">' +
+          '<div class="gift-card-body">' +
+          '<p><strong>Что внутри:</strong></p>' +
+          '<ul class="gift-card-list"><li>' + g.text + '</li></ul>' +
+          '</div></div>';
+      }).join('');
+    }
+    renderGifts('giftsGrid');
+    renderGifts('giftsGridM');
+
+    // =============================================
+    // GOALS
+    // =============================================
+    var goalsData = [
+      { accent: 'Похудеть и убрать лишнее.', text: 'Прогрессивная нагрузка на жиросжигание, а не «сто повторений пресса».' },
+      { accent: 'Подтянуть всё тело.', text: 'Верх, низ, спина, последовательно по всем зонам.' },
+      { accent: 'Убрать живот.', text: 'Талия, пресс, осанка.' },
+      { accent: 'Накачать ягодицы.', text: 'Форма, объём, без перекачки.' },
+      { accent: 'Убрать целлюлит.', text: 'Кожа, тонус, силуэт.' },
+      { accent: 'Просто чувствовать себя легче и сильнее.', text: 'Энергия, прямая спина, привычка двигаться. Здоровый образ жизни без подвигов.' }
+    ];
+
+    function renderGoals(id) {
+      var card = document.getElementById(id);
+      if (!card) return;
+      card.innerHTML = goalsData.map(function(g) {
+        return '<div class="goal-item">' +
+          '<img src="https://fs.getcourse.ru/fileservice/file/download/a/934144/sc/148/h/d5f1c74a29a91afe4653b37c9f184420.png" alt="">' +
+          '<div class="goal-text"><span class="accent">' + g.accent + '</span><br>' + g.text + '</div>' +
+          '</div>';
+      }).join('');
+    }
+    renderGoals('goalsCard');
+    renderGoals('goalsCardM');
+
+    // =============================================
+    // ABOUT KATYA
+    // =============================================
+    var aboutItems = [
+      'Вице-чемпионка мира и чемпионка России по фитнес-бикини',
+      'Профессиональный фитнес-тренер с опытом более 15 лет',
+      'Мама 2-х детей. Всего за 100 дней после первых родов похудела на 20 кг и вернулась в прежнюю форму',
+      'Чемпионка России и мира по жиму лёжа',
+      'Автор первых в России масштабных марафонов стройности'
+    ];
+
+    function renderAbout(id) {
+      var card = document.getElementById(id);
+      if (!card) return;
+      card.innerHTML = aboutItems.map(function(text) {
+        return '<div class="info-item">' +
+          '<img src="https://fs.getcourse.ru/fileservice/file/download/a/934144/sc/148/h/d5f1c74a29a91afe4653b37c9f184420.png" alt="">' +
+          '<div><span class="accent">' + text + '</span></div>' +
+          '</div>';
+      }).join('') +
+      '<img class="about-photo" src="https://fs.getcourse.ru/fileservice/file/download/a/934144/sc/152/h/58ee57775580414ced3f9c8b1e122db0.png" alt="">';
+    }
+    renderAbout('aboutCard');
+    renderAbout('aboutCardM');
+
+    // =============================================
+    // FAQ
+    // =============================================
+    var faqData = [
+      { q: 'Подойдёт, если я никогда не занималась?', a: 'Да. Программы рассчитаны на любой уровень, начать можно с нуля. Катя показывает каждое движение.' },
+      { q: 'Нужен ли зал или оборудование?', a: 'Нет. Всё дома, нужен только коврик.' },
+      { q: 'Я живу не в России, смогу заниматься?', a: 'Да. Доступ из любой страны, оплатить можно картой иностранного банка.' },
+      { q: 'Как получить доступ?', a: 'Сразу после оплаты на почту придёт письмо со входом на платформу.' }
+    ];
+
+    (function() {
+      var wrap = document.getElementById('faqWrap');
+      if (!wrap) return;
+      wrap.innerHTML = faqData.map(function(f, i) {
+        return '<div class="faq-item" data-idx="' + i + '">' +
+          '<div class="faq-question"><span class="faq-text">' + f.q + '</span><span class="faq-icon">+</span></div>' +
+          '<div class="faq-answer"><p>' + f.a + '</p></div>' +
+          '</div>';
+      }).join('');
+
+      wrap.addEventListener('click', function(e) {
+        var q = e.target.closest('.faq-question');
+        if (!q) return;
+        var item = q.parentElement;
+        var isActive = item.classList.contains('active');
+        wrap.querySelectorAll('.faq-item').forEach(function(el) {
+          el.classList.remove('active');
+          el.querySelector('.faq-icon').textContent = '+';
+        });
+        if (!isActive) {
+          item.classList.add('active');
+          item.querySelector('.faq-icon').textContent = '×';
+        }
+      });
+    })();
+
+    // =============================================
+    // NOTIFICATION (соц.доказательство)
+    // =============================================
+    (function() {
+      var names = ['Наталья В.','Анна К.','Мария Л.','Ольга П.','Екатерина С.','Дарья М.','Юлия Р.','Светлана Т.','Виктория А.','Кристина Д.'];
+      var cities = ['Москва','Санкт‑Петербург','Екатеринбург','Казань','Новосибирск','Краснодар','Минск','Алматы','Самара','Уфа'];
+      var box = document.getElementById('notifBox');
+      var nameEl = document.getElementById('notifName');
+      var avatar = document.getElementById('notifAvatar');
+      var actionEl = document.getElementById('notifAction');
+      var timeEl = document.getElementById('notifTime');
+
+      function rand(arr) { return arr[Math.floor(Math.random()*arr.length)]; }
+
+      function showNotif() {
+        var n = rand(names);
+        var c = rand(cities);
+        var m = Math.floor(Math.random()*9)+1;
+        nameEl.textContent = n;
+        avatar.textContent = n[0] + (n[1] === '.' ? ' ' : n[1]);
+        actionEl.textContent = 'купила набор программ';
+        timeEl.textContent = m + ' минут назад · ' + c;
+        box.classList.add('show');
+        setTimeout(function() { box.classList.remove('show'); }, 5000);
+      }
+
+      setTimeout(showNotif, 5000);
+      setInterval(showNotif, 30000);
+    })();
+
+    // =============================================
+    // FORM HANDLING
+    // =============================================
+    (function() {
+      var form = document.getElementById('leadForm');
+      if (!form) return;
+      var submitBtn = document.getElementById('submitBtn');
+      var orderBlock = document.getElementById('orderForm');
+      var successBlock = document.getElementById('formSuccess');
+
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        var name = document.getElementById('name').value.trim();
+        var email = document.getElementById('email').value.trim();
+        if (!name) { alert('Пожалуйста, введите имя'); return; }
+        if (!email) { alert('Пожалуйста, введите email'); return; }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { alert('Введите корректный email'); return; }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'ОТПРАВЛЯЕМ...';
+
+        // Имитация отправки
+        setTimeout(function() {
+          orderBlock.style.display = 'none';
+          successBlock.style.display = 'block';
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'ЗАБРАТЬ ПЯТЬ ПРОГРАММ';
+        }, 1500);
+      });
+    })();
+  </script>
+
+</body>
+</html>
